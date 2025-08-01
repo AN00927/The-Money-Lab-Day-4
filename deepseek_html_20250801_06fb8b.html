@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Money Lab: Investing Basics - Stock Market</title>
+    <style>
+        :root {
+            --primary: #2980b9;
+            --secondary: #3498db;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --highlight: #f1c40f;
+            --risk-low: #2ecc71;
+            --risk-med: #f1c40f;
+            --risk-high: #e74c3c;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 5px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            background: white;
+            color: var(--primary);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .download-btn:hover {
+            background-color: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--secondary);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            font-size: 2rem;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 25px 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background-color: rgba(41, 128, 185, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .callout {
+            background-color: rgba(243, 156, 18, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .callout h4 {
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .formula {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+            font-family: monospace;
+            border: 1px solid var(--primary);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        th {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #eaf7ff;
+        }
+        
+        .case-study {
+            background-color: rgba(52, 152, 219, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px dashed var(--secondary);
+        }
+        
+        .case-study h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .scenario {
+            background-color: rgba(46, 204, 113, 0.05);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid var(--success);
+        }
+        
+        .scenario h4 {
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+        
+        .quick-check {
+            background-color: rgba(155, 89, 182, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid #9b59b6;
+        }
+        
+        .quick-check h4 {
+            color: #9b59b6;
+            margin-bottom: 15px;
+        }
+        
+        .real-world {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .real-world h4 {
+            color: #c0392b;
+            margin-bottom: 15px;
+        }
+        
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .flow-step {
+            width: 80%;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: relative;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .flow-step:after {
+            content: "↓";
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .flow-step:last-child:after {
+            display: none;
+        }
+        
+        .goal-garden {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .garden-plot {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border: 1px solid #e0e0e0;
+            min-height: 180px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .garden-plot:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--secondary);
+        }
+        
+        .garden-plot h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .calculator {
+            background-color: rgba(241, 196, 15, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .calculator h4 {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+        
+        .calculator input, .calculator select {
+            padding: 10px;
+            margin: 5px 0;
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .calculator button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .calculator button:hover {
+            background-color: #e67e22;
+        }
+        
+        .quiz {
+            background-color: rgba(155, 89, 182, 0.1);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .quiz h4 {
+            color: #9b59b6;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-question {
+            margin-bottom: 20px;
+        }
+        
+        .quiz-options label {
+            display: block;
+            margin: 5px 0;
+        }
+        
+        .chart {
+            width: 100%;
+            height: 300px;
+            background-color: #f9f9f9;
+            margin: 20px 0;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .chart-bar {
+            position: absolute;
+            bottom: 0;
+            background-color: var(--secondary);
+            width: 30px;
+            transition: height 1s ease;
+        }
+        
+        .chart-label {
+            position: absolute;
+            bottom: -25px;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        .risk-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .risk-low {
+            background-color: var(--risk-low);
+            color: white;
+        }
+        
+        .risk-med {
+            background-color: var(--risk-med);
+            color: black;
+        }
+        
+        .risk-high {
+            background-color: var(--risk-high);
+            color: white;
+        }
+        
+        .warning {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .success {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 5px solid var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            .goal-garden {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">$</div>
+                <div>
+                    <h1>The Money Lab</h1>
+                    <p class="subtitle">Section 4: Investing Basics - The Stock Market</p>
+                </div>
+            </div>
+            <a href="#" class="download-btn">Download Investing Worksheets (PDF)</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section">
+            <h2>4.1 Investment Foundations</h2>
+            
+            <h3>The Risk-Reward Spectrum</h3>
+            
+            <div class="highlight">
+                <p>All investments balance potential gains against possible losses. Higher risk means higher potential returns but also greater chance of losing money.</p>
+            </div>
+            
+            <table>
+                <tr>
+                    <th>Investment Type</th>
+                    <th>Risk Level</th>
+                    <th>Avg. Annual Return</th>
+                    <th>Liquidity</th>
+                    <th>Teen Example</th>
+                </tr>
+                <tr>
+                    <td>Savings Account</td>
+                    <td><span class="risk-tag risk-low">Low</span></td>
+                    <td>0.5%</td>
+                    <td>High</td>
+                    <td>Emergency fund for unexpected expenses</td>
+                </tr>
+                <tr>
+                    <td>Government Bonds</td>
+                    <td><span class="risk-tag risk-low">Low</span></td>
+                    <td>2-4%</td>
+                    <td>Medium</td>
+                    <td>Saving for college in 5 years</td>
+                </tr>
+                <tr>
+                    <td>S&P 500 ETF</td>
+                    <td><span class="risk-tag risk-med">Medium</span></td>
+                    <td>10% (historical)</td>
+                    <td>High</td>
+                    <td>Long-term growth for future goals</td>
+                </tr>
+                <tr>
+                    <td>Growth Stocks</td>
+                    <td><span class="risk-tag risk-high">High</span></td>
+                    <td>-30% to +50%</td>
+                    <td>High</td>
+                    <td>Speculative investment with summer job money</td>
+                </tr>
+                <tr>
+                    <td>Crypto</td>
+                    <td><span class="risk-tag risk-high">Very High</span></td>
+                    <td>-65% to +230%</td>
+                    <td>Medium</td>
+                    <td>Small "play money" allocation (5% max)</td>
+                </tr>
+            </table>
+            
+            <h3>The Power of Compound Growth</h3>
+            
+            <div class="scenario">
+                <h4>Case Study: Maya's College Fund</h4>
+                <p>Maya (age 15) invests $1,000 from her summer job and adds $100/month to her investment account.</p>
+                
+                <table>
+                    <tr>
+                        <th>Year</th>
+                        <th>Total Deposited</th>
+                        <th>Interest Earned</th>
+                        <th>Total Value (7% return)</th>
+                    </tr>
+                    <tr>
+                        <td>Start</td>
+                        <td>$1,000</td>
+                        <td>$0</td>
+                        <td>$1,000</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>$2,200</td>
+                        <td>$77</td>
+                        <td>$2,277</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>$7,000</td>
+                        <td>$1,450</td>
+                        <td>$8,450</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>$13,000</td>
+                        <td>$6,842</td>
+                        <td>$19,842</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>$19,000</td>
+                        <td>$17,230</td>
+                        <td>$36,230</td>
+                    </tr>
+                </table>
+                <p><strong>Key Insight:</strong> By age 30, Maya's $19,000 in deposits grew to $36,230 - 91% growth!</p>
+            </div>
+            
+            <div class="calculator">
+                <h4>Compound Growth Calculator</h4>
+                <div>
+                    <label>Starting Amount ($):</label>
+                    <input type="number" id="principal" value="1000">
+                </div>
+                <div>
+                    <label>Monthly Contribution ($):</label>
+                    <input type="number" id="monthly" value="100">
+                </div>
+                <div>
+                    <label>Annual Return (%):</label>
+                    <input type="number" id="return" value="7">
+                </div>
+                <div>
+                    <label>Years:</label>
+                    <input type="number" id="years" value="10">
+                </div>
+                <button onclick="calculateGrowth()">Calculate</button>
+                <div id="result" style="margin-top: 15px; font-weight: bold;"></div>
+            </div>
+            
+            <div class="warning">
+                <h4>⚠️ Risk Awareness</h4>
+                <p>All investments carry risk. Stocks can lose value, especially in the short term. Only invest money you won't need for at least 5 years.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>4.2 Stock Market Mechanics</h2>
+            
+            <h3>Understanding Stock Orders</h3>
+            
+            <table>
+                <tr>
+                    <th>Order Type</th>
+                    <th>How It Works</th>
+                    <th>Risk Level</th>
+                    <th>Teen Scenario</th>
+                </tr>
+                <tr>
+                    <td>Market Order</td>
+                    <td>Buys/sells immediately at current price</td>
+                    <td><span class="risk-tag risk-med">Medium</span></td>
+                    <td>Quickly buying Roblox stock before a big event</td>
+                </tr>
+                <tr>
+                    <td>Limit Order</td>
+                    <td>Only executes at your specified price</td>
+                    <td><span class="risk-tag risk-low">Low</span></td>
+                    <td>Buying Apple stock only if it drops below $175</td>
+                </tr>
+                <tr>
+                    <td>Stop-Loss</td>
+                    <td>Automatically sells if price drops too low</td>
+                    <td><span class="risk-tag risk-low">Low</span></td>
+                    <td>Protecting your Nintendo investment from big losses</td>
+                </tr>
+                <tr>
+                    <td>Trailing Stop</td>
+                    <td>Stop-loss that adjusts as price rises</td>
+                    <td><span class="risk-tag risk-low">Low</span></td>
+                    <td>Locking in gains from your Tesla investment</td>
+                </tr>
+            </table>
+            
+            <h3>IPO Case Study: Airbnb (ABNB)</h3>
+            
+            <div class="case-study">
+                <h4>From IPO to Today</h4>
+                
+                <ul>
+                    <li><strong>December 2020 IPO Price:</strong> $68/share</li>
+                    <li><strong>Opening Day:</strong> $146/share (+115%)</li>
+                    <li><strong>2021 High:</strong> $219/share</li>
+                    <li><strong>2024 Price:</strong> $150/share</li>
+                </ul>
+                
+                <div class="scenario">
+                    <h4>Teen Investment Scenario</h4>
+                    <p>Alex (age 17) invested $1,000 from his part-time job:</p>
+                    <ul>
+                        <li><strong>At IPO:</strong> 6.85 shares @ $146</li>
+                        <li><strong>Peak Value (2021):</strong> $1,500 (+50%)</li>
+                        <li><strong>Current Value (2024):</strong> $1,027 (+2.7%)</li>
+                    </ul>
+                    <p><strong>Key Lesson:</strong> IPOs can be volatile - most investors should wait 6 months before buying.</p>
+                </div>
+            </div>
+            
+            <h3>Stock Market Simulator</h3>
+            
+            <div class="callout">
+                <h4>Paper Trading Challenge</h4>
+                <p>Practice with $10,000 virtual money using these free platforms:</p>
+                <ol>
+                    <li><strong>Investopedia Simulator:</strong> Most educational with tutorials</li>
+                    <li><strong>Wall Street Survivor:</strong> Game-like experience</li>
+                    <li><strong>TD Ameritrade paperMoney:</strong> Professional platform</li>
+                </ol>
+                <p><strong>Pro Tip:</strong> Try different strategies - long-term holds vs short-term trades</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>4.3 Portfolio Strategies</h2>
+            
+            <h3>The Power of Diversification</h3>
+            
+            <div class="real-world">
+                <h4>2022 Market Crash Comparison</h4>
+                
+                <table>
+                    <tr>
+                        <th>Portfolio</th>
+                        <th>Composition</th>
+                        <th>2022 Performance</th>
+                        <th>Recovery Time</th>
+                    </tr>
+                    <tr>
+                        <td>All Tech Stocks</td>
+                        <td>100% Tech (Meta, Netflix, Tesla)</td>
+                        <td>-32%</td>
+                        <td>18 months</td>
+                    </tr>
+                    <tr>
+                        <td>Diversified Portfolio</td>
+                        <td>50% Tech, 30% Healthcare, 20% Energy</td>
+                        <td>-12%</td>
+                        <td>6 months</td>
+                    </tr>
+                </table>
+                <p><strong>Key Insight:</strong> Diversification reduced losses by 63% and sped up recovery by 1 year!</p>
+            </div>
+            
+            <h3>Dividend Investing</h3>
+            
+            <div class="case-study">
+                <h4>Coca-Cola (KO) Dividend Analysis</h4>
+                
+                <ul>
+                    <li><strong>Current Dividend:</strong> $0.485 per share quarterly</li>
+                    <li><strong>Annual Yield:</strong> 3.1%</li>
+                    <li><strong>Dividend History:</strong> 62 consecutive years of increases</li>
+                </ul>
+                
+                <div class="scenario">
+                    <h4>Teen DRIP Scenario</h4>
+                    <p>Jamal (age 16) invests $2,000 in Coca-Cola:</p>
+                    <ul>
+                        <li><strong>Shares Owned:</strong> 31 shares @ $64.50</li>
+                        <li><strong>Annual Dividend:</strong> $60.14</li>
+                        <li><strong>With DRIP:</strong> Buys 1 additional share each year</li>
+                        <li><strong>After 10 years:</strong> 41 shares worth $3,200 + $127/year in dividends</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Building Your First Portfolio</h3>
+            
+            <div class="callout">
+                <h4>Teen Portfolio Blueprint</h4>
+                <ol>
+                    <li><strong>Core Holdings (60%):</strong> Low-cost index funds like VTI or SPY</li>
+                    <li><strong>Dividend Stocks (20%):</strong> Reliable companies like Coca-Cola, Johnson & Johnson</li>
+                    <li><strong>Growth Stocks (15%):</strong> Companies you believe in like Roblox or Nintendo</li>
+                    <li><strong>Fun Money (5%):</strong> Crypto or speculative stocks</li>
+                </ol>
+                <p><strong>Rebalance:</strong> Adjust allocations every 6 months</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>4.4 Market Analysis Tools</h2>
+            
+            <h3>Fundamental Analysis Checklist</h3>
+            
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>What It Means</th>
+                    <th>Good Value</th>
+                    <th>Example (2024)</th>
+                </tr>
+                <tr>
+                    <td>P/E Ratio</td>
+                    <td>Price vs Earnings</td>
+                    <td>Under 25</td>
+                    <td>Apple: 28, Tesla: 65, Ford: 12</td>
+                </tr>
+                <tr>
+                    <td>EPS Growth</td>
+                    <td>Earnings Growth Rate</td>
+                    <td>10%+ annually</td>
+                    <td>NVIDIA: 35%, Microsoft: 15%</td>
+                </tr>
+                <tr>
+                    <td>Debt-to-Equity</td>
+                    <td>Company Debt Level</td>
+                    <td>Under 1.0</td>
+                    <td>Apple: 1.5, Netflix: 1.8</td>
+                </tr>
+                <tr>
+                    <td>Dividend Yield</td>
+                    <td>Annual Dividend %</td>
+                    <td>2-4%</td>
+                    <td>Coca-Cola: 3.1%, AT&T: 6.8%</td>
+                </tr>
+            </table>
+            
+            <h3>Technical Analysis Basics</h3>
+            
+            <div class="callout">
+                <h4>Reading Candlestick Charts</h4>
+                <img src="https://www.investopedia.com/thmb/5uG1F8yV4jZR0s2s3fL3Z7X9Q2o=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/candlestick-4e7c7067dbaa4b5d9a362b8a4b6b3c5b.jpg" alt="Candlestick patterns" style="max-width:100%; border-radius:8px; margin:15px 0;">
+                <ul>
+                    <li><strong>Green Candle:</strong> Price increased during period</li>
+                    <li><strong>Red Candle:</strong> Price decreased during period</li>
+                    <li><strong>Long Wick:</strong> Price rejected at that level</li>
+                    <li><strong>Hammer Pattern:</strong> Potential reversal signal</li>
+                </ul>
+            </div>
+            
+            <h3>Risk Tolerance Quiz</h3>
+            
+            <div class="quiz">
+                <h4>What's Your Investment Personality?</h4>
+                
+                <div class="quiz-question">
+                    <p>1. If your $1,000 investment drops 20% in one month, you:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1"> Sell everything immediately</label>
+                        <label><input type="radio" name="q1"> Sell half to reduce risk</label>
+                        <label><input type="radio" name="q1"> Hold and wait for recovery</label>
+                        <label><input type="radio" name="q1"> Buy more at the lower price</label>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>2. Your investment time horizon is:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2"> Less than 1 year</label>
+                        <label><input type="radio" name="q2"> 1-3 years</label>
+                        <label><input type="radio" name="q2"> 3-5 years</label>
+                        <label><input type="radio" name="q2"> 5+ years</label>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>3. What percentage loss could you tolerate?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3"> 0-10%</label>
+                        <label><input type="radio" name="q3"> 10-20%</label>
+                        <label><input type="radio" name="q3"> 20-40%</label>
+                        <label><input type="radio" name="q3"> 40%+</label>
+                    </div>
+                </div>
+                
+                <button onclick="calculateRisk()">Calculate My Risk Profile</button>
+                <div id="riskResult" style="margin-top:15px; font-weight:bold;"></div>
+            </div>
+            
+            <div class="warning">
+                <h4>⚠️ Investment Red Flags</h4>
+                <ul>
+                    <li>"Guaranteed" high returns (nothing is guaranteed in investing)</li>
+                    <li>Pressure to invest quickly</li>
+                    <li>Complex strategies you don't understand</li>
+                    <li>Unregistered sellers or platforms</li>
+                </ul>
+                <p><strong>Protection:</strong> SIPC insures brokerage accounts up to $500,000</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>The Money Lab - Financial Literacy Course</p>
+            <p>Created by Arav Mehta & Ahaan Nigam | © 2024 All Rights Reserved</p>
+            <p>Next Section: Advanced Investing Strategies</p>
+        </div>
+    </footer>
+
+    <script>
+        // Compound growth calculator
+        function calculateGrowth() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const monthly = parseFloat(document.getElementById('monthly').value);
+            const returnRate = parseFloat(document.getElementById('return').value) / 100;
+            const years = parseInt(document.getElementById('years').value);
+            
+            let total = principal;
+            let deposits = principal;
+            
+            for (let i = 0; i < years; i++) {
+                // Add monthly contributions
+                deposits += monthly * 12;
+                
+                // Apply annual growth
+                total = total * (1 + returnRate) + (monthly * 12);
+            }
+            
+            const interest = total - deposits;
+            
+            document.getElementById('result').innerHTML = `
+                After ${years} years:<br>
+                - Total Deposits: $${deposits.toFixed(2)}<br>
+                - Interest Earned: $${interest.toFixed(2)}<br>
+                - Final Balance: $${total.toFixed(2)}
+            `;
+        }
+        
+        // Risk tolerance quiz
+        function calculateRisk() {
+            const answers = [];
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            
+            if (!q1 || !q2 || !q3) {
+                document.getElementById('riskResult').innerHTML = "Please answer all questions!";
+                return;
+            }
+            
+            let score = 0;
+            
+            // Question 1 scoring
+            const q1Index = Array.from(document.querySelectorAll('input[name="q1"]')).indexOf(q1);
+            score += q1Index;
+            
+            // Question 2 scoring
+            const q2Index = Array.from(document.querySelectorAll('input[name="q2"]')).indexOf(q2);
+            score += q2Index;
+            
+            // Question 3 scoring
+            const q3Index = Array.from(document.querySelectorAll('input[name="q3"]')).indexOf(q3);
+            score += q3Index;
+            
+            // Determine profile
+            let profile;
+            if (score <= 3) profile = "Conservative";
+            else if (score <= 6) profile = "Moderate";
+            else profile = "Aggressive";
+            
+            document.getElementById('riskResult').innerHTML = `
+                Your Investment Profile: <span style="color:${profile === 'Conservative' ? 'green' : profile === 'Moderate' ? 'orange' : 'red'}">${profile}</span><br>
+                Recommended Allocation:<br>
+                - Stocks: ${profile === 'Conservative' ? '40%' : profile === 'Moderate' ? '70%' : '90%'}<br>
+                - Bonds: ${profile === 'Conservative' ? '50%' : profile === 'Moderate' ? '25%' : '5%'}<br>
+                - Cash: ${profile === 'Conservative' ? '10%' : profile === 'Moderate' ? '5%' : '5%'}
+            `;
+        }
+        
+        // Initialize chart bars
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create sample chart bars
+            const chart = document.createElement('div');
+            chart.className = 'chart';
+            chart.innerHTML = `
+                <div class="chart-bar" style="left: 10%; height: 40%;" data-value="$1,000"></div>
+                <div class="chart-label" style="left: 10%;">Start</div>
+                
+                <div class="chart-bar" style="left: 30%; height: 60%;" data-value="$2,277"></div>
+                <div class="chart-label" style="left: 30%;">Year 1</div>
+                
+                <div class="chart-bar" style="left: 50%; height: 85%;" data-value="$8,450"></div>
+                <div class="chart-label" style="left: 50%;">Year 5</div>
+                
+                <div class="chart-bar" style="left: 70%; height: 198%;" data-value="$19,842"></div>
+                <div class="chart-label" style="left: 70%;">Year 10</div>
+                
+                <div class="chart-bar" style="left: 90%; height: 362%;" data-value="$36,230"></div>
+                <div class="chart-label" style="left: 90%;">Year 15</div>
+            `;
+            
+            // Add to first section
+            document.querySelector('.scenario').appendChild(chart);
+        });
+    </script>
+</body>
+</html>
